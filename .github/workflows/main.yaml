@@ -10,7 +10,7 @@ jobs:
       - uses: actions/checkout@v2
       - uses: graalvm/setup-graalvm@v1
         with:
-          java-version: '17'
+          java-version: '25'
           distribution: 'graalvm'
           github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Build and Test Java Code
@@ -18,7 +18,7 @@ jobs:
           mvn --no-transfer-progress native:compile -Pnative -Pbaseline -DskipNativeTests
 
       - name: Archive production artifacts
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: native-binaries-${{ matrix.os }}
           path: |
